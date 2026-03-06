@@ -44,3 +44,12 @@ def random_choice():
         "local_quote": local_quote,
         "external_quote": external_quote
     })
+
+@app.route('/quote', methods=['POST'])
+def add_quote():
+    new_quote = request.get_json()
+    quotes.append(new_quote)
+    return jsonify({
+        "message": "Quote added successfully",
+        "quote": new_quote
+    }), 201
