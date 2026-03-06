@@ -1,0 +1,2 @@
+# quoteops
+DevOps Practices
