@@ -20,3 +20,15 @@ def test_quotes(client):
     assert rv.status_code == 200
     data = rv.get_json()
     assert "local_quotes" in data or isinstance(data, list)
+
+def test_quote_random(client):
+    rv = client.get('/quote/random')
+    assert rv.status_code == 200
+    data = rv.get_json()
+    assert isinstance(data, dict)
+
+def test_add_quote(client):
+    rv = client.post('/quote', json={"quote": "Test quote"})
+    assert rv.status_code == 201
+    data = rv.get_json()
+    assert data["message"] == "Quote added successfully"
