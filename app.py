@@ -53,3 +53,7 @@ def add_quote():
         "message": "Quote added successfully",
         "quote": new_quote
     }), 201
+
+#### Add host and port configuration to allow external access from Docker
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
