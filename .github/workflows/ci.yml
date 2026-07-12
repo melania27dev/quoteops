@@ -1,0 +1,28 @@
+name: CI
+on: push
+jobs:
+   test_job:
+    runs-on: ubuntu-latest
+    defaults:
+        run:
+            working-directory: ./
+    steps:
+        - name: Check out the repository to the runner
+          uses: actions/checkout@v5
+        - name: Check out the Python version
+          uses: actions/setup-python@v4
+          with:
+            python-version: '3.11'
+        - name: Cache pip
+          uses: actions/cache@v4
+          with:
+            path: ~/.cache/pip
+            key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+            restore-keys: |
+              ${{ runner.os }}-pip-
+        - name: Install Python dependencies
+          run: pip install -r requirements.txt
+        - name: Run pytest
+          run: pytest tests/ --maxfail=1 --disable-warnings
+
+    
